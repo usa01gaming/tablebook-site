@@ -715,6 +715,7 @@ function openDemoWhatsAppFallback() {
 }
 
 // 4. USER GUIDE VIDEOS LIST (ENGLISH + HINDI + NUMBERING 1-11 + WEBVIEW / PLAYLIST LAUNCH)
+// Replace with your real TableBook YouTube playlist ID when ready
 const GUIDE_PLAYLIST_ID = "YOUR_PLAYLIST_ID";
 
 const GUIDE_VIDEOS = [
