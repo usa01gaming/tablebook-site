@@ -6,6 +6,7 @@ function normalizeScreenName(screenName) {
     .toLowerCase()
     .replace(/^#/, "")
     .replace(/^screen-/, "")
+    .replace(/\.html$/i, "")
     .replace(/^\/+|\/+$/g, "");
 
   return VALID_SCREENS.includes(cleaned) ? cleaned : DEFAULT_SCREEN;
@@ -307,6 +308,7 @@ if (frames.length > 0) {
 const INSTALL_GUIDE_VIDEO_ID = "eoB2Hgn0vTI";
 const ROUND_RING_CIRCUMFERENCE = 2 * Math.PI * 32; // r = 32 -> ~201.06
 
+// TODO: Confirm these .exe URLs match your actual hosted files or GitHub release assets
 const DOWNLOAD_FILES = {
   full: {
     url: "https://raw.githubusercontent.com/usa01gaming/tablebook/main/TableBook_Setup_v7.0.1.exe",
@@ -699,8 +701,10 @@ function openDemoWhatsAppFallback() {
 }
 
 // 4. USER GUIDE VIDEOS LIST (ENGLISH + HINDI + NUMBERING 1-11 + WEBVIEW / PLAYLIST LAUNCH)
+// TODO: Replace YOUR_PLAYLIST_ID with your real YouTube playlist ID
 const GUIDE_PLAYLIST_ID = "YOUR_PLAYLIST_ID";
 
+// TODO: Replace placeholder videoId entries with your real tutorial video IDs
 const GUIDE_VIDEOS = [
   {
     number: 1,
@@ -716,7 +720,7 @@ const GUIDE_VIDEOS = [
   },
   {
     number: 3,
-    titleEn: "Products & Groupds Creation",
+    titleEn: "Products & Groups Creation",
     titleHi: "प्रोडक्ट्स और ग्रुप्स कैसे बनाएं",
     videoId: "u0cPWB-HVVo"
   },
@@ -740,13 +744,13 @@ const GUIDE_VIDEOS = [
   },
   {
     number: 7,
-    titleEn: "Print Kot",
+    titleEn: "Print KOT",
     titleHi: "केओटी (KOT) प्रिंट कैसे करें",
     videoId: "dQw4w9WgXcQ"
   },
   {
     number: 8,
-    titleEn: "Discount and Settelment",
+    titleEn: "Discount and Settlement",
     titleHi: "डिस्काउंट और बिल सेटलमेंट",
     videoId: "dQw4w9WgXcQ"
   },
@@ -955,4 +959,4 @@ if (document.readyState === "loading") {
   document.addEventListener("DOMContentLoaded", renderGuideTopicsList);
 } else {
   renderGuideTopicsList();
-} 
+}
