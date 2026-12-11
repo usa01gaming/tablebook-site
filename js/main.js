@@ -13,6 +13,10 @@ function normalizeScreenName(screenName) {
 }
 
 function getScreenFromUrl() {
+  if (window.TABLEBOOK_INITIAL_SCREEN) {
+    return normalizeScreenName(window.TABLEBOOK_INITIAL_SCREEN);
+  }
+
   const params = new URLSearchParams(window.location.search);
   const queryScreen = params.get("screen");
   if (queryScreen) {
@@ -32,12 +36,17 @@ function getScreenFromUrl() {
   return DEFAULT_SCREEN;
 }
 
+function getTargetUrlForScreen(screenName) {
+  const target = normalizeScreenName(screenName);
+  return target === DEFAULT_SCREEN ? "/" : `/${target}/`;
+}
+
 function updateScreenUrl(screenName, replace = false) {
   if (window.location.protocol === "file:") return;
   if (!window.history || typeof window.history.pushState !== "function") return;
 
   const target = normalizeScreenName(screenName);
-  const nextPath = target === DEFAULT_SCREEN ? "/" : `/${target}`;
+  const nextPath = getTargetUrlForScreen(target);
 
   if (window.location.pathname === nextPath && !window.location.search && !window.location.hash) {
     return;
@@ -70,6 +79,12 @@ function isAnyModalOpen() {
 function switchScreen(screenName, options = {}) {
   const target = normalizeScreenName(screenName);
   const { updateUrl = true, replaceUrl = false, showGuidePlayerOnMobile = false } = options;
+
+  const targetPanel = document.getElementById(`screen-${target}`);
+  if (!targetPanel && window.location.protocol !== "file:") {
+    window.location.href = getTargetUrlForScreen(target);
+    return;
+  }
 
   const panels = document.querySelectorAll(".screen-panel");
   const heroEl = document.querySelector(".hero");
@@ -308,7 +323,6 @@ if (frames.length > 0) {
 const INSTALL_GUIDE_VIDEO_ID = "eoB2Hgn0vTI";
 const ROUND_RING_CIRCUMFERENCE = 2 * Math.PI * 32; // r = 32 -> ~201.06
 
-// TODO: Confirm these .exe URLs match your actual hosted files or GitHub release assets
 const DOWNLOAD_FILES = {
   full: {
     url: "https://raw.githubusercontent.com/usa01gaming/tablebook/main/TableBook_Setup_v7.0.1.exe",
@@ -701,10 +715,8 @@ function openDemoWhatsAppFallback() {
 }
 
 // 4. USER GUIDE VIDEOS LIST (ENGLISH + HINDI + NUMBERING 1-11 + WEBVIEW / PLAYLIST LAUNCH)
-// TODO: Replace YOUR_PLAYLIST_ID with your real YouTube playlist ID
 const GUIDE_PLAYLIST_ID = "YOUR_PLAYLIST_ID";
 
-// TODO: Replace placeholder videoId entries with your real tutorial video IDs
 const GUIDE_VIDEOS = [
   {
     number: 1,
@@ -915,7 +927,7 @@ function selectGuideTopic(index, autoplay = true, options = {}) {
       window.history.pushState(
         { screen: "guide", guidePlayer: true, topicIndex: safeIndex },
         "",
-        window.location.pathname || "/guide"
+        window.location.pathname || "/guide/"
       );
     }
   }
