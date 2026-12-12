@@ -306,7 +306,7 @@
                 </svg>
               </div>
               <div class="tb-card-content">
-                <h3>Daily Sells Reports</h3>
+                <h3>Daily Sales Reports</h3>
                 <p>Track daily sales totals, top-moving items, and performance trends clearly.</p>
               </div>
             </article>
@@ -951,14 +951,14 @@
       </div>
     </div>
 
-    <!-- SCREEN 4: USER GUIDE -->
-    <div class="screen-panel" id="screen-guide">
-      <div class="guide-sheet">
+     <!-- SCREEN 4: USER GUIDE -->
+    <div class="screen-panel active" id="screen-guide">
+      <div class="guide-sheet" id="guideSheet">
         <div class="guide-header">
           <div>
             <h2>User Guide &amp; Video Tutorials</h2>
             <p class="section-desc">
-              Click any topic (1–11) to watch in the built-in player or open directly in YouTube.
+              Click any topic (1–11) to load the video in the player or open directly in YouTube.
             </p>
           </div>
           <button
@@ -991,27 +991,36 @@
                 >
                   &larr; Back
                 </button>
-                <span class="guide-player-badge" id="guideActiveNumber">1</span>
                 <div class="guide-player-titles">
-                  <h3 id="guideActiveTitleEn">How to download and install</h3>
-                  <p id="guideActiveTitleHi">डाउनलोड और इंस्टॉल कैसे करें</p>
                 </div>
               </div>
 
-              <div class="guide-webview-frame" id="guideWebViewContainer">
+              <!-- EMPTY PLACEHOLDER WITH ANIMATED WAITING / SELECTION SVG ICON -->
+              <div class="guide-empty-state" id="guideEmptyState">
+                <div class="guide-waiting-icon-wrap" aria-hidden="true">
+                  <svg class="guide-waiting-svg" viewBox="0 0 64 64" fill="none">
+                    <circle class="guide-ring-outer" cx="32" cy="32" r="26" stroke="#93c5fd" stroke-width="2.2" stroke-dasharray="6 6" />
+                    <circle class="guide-ring-pulse" cx="32" cy="32" r="20" stroke="#2563eb" stroke-width="1.6" opacity="0.35" />
+                    <rect class="guide-screen-box" x="15" y="19" width="34" height="24" rx="5" fill="#eff6ff" stroke="#2563eb" stroke-width="2.2" />
+                    <polygon class="guide-play-triangle" points="29,26 39,31 29,36" fill="#2563eb" />
+                    <path class="guide-pointer-cursor" d="M40 35L51 42L45.5 43.8L48 50L44.8 51.4L42.2 45.2L38 48.5V35Z" fill="#0f172a" stroke="#ffffff" stroke-width="1.5" stroke-linejoin="round" />
+                  </svg>
+                </div>
+                <p class="guide-empty-label">No Video Selected</p>
+              </div>
+
+              <!-- EMBEDDED YOUTUBE PLACEHOLDER (LOADED ON LIST CLICK WITHOUT AUTOPLAY) -->
+              <div class="guide-webview-frame" id="guideWebViewContainer" hidden>
                 <iframe
                   id="guideYouTubeIframe"
                   title="YouTube Guide Video Player"
                   src=""
-                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                  allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
                   allowfullscreen
                 ></iframe>
               </div>
 
               <div class="guide-player-footer">
-                <span class="guide-player-hint" id="guideLaunchStatus">
-                  Playing in WebView player. On mobile, tap "Open in YouTube App" to launch the app if installed.
-                </span>
               </div>
             </div>
           </div>

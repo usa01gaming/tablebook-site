@@ -5,6 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>TableBook — Fast Table &amp; Counter Billing Software</title>
   <link rel="icon" type="image/svg+xml" href="/assets/icon.svg" />
+  <link rel="preload" as="image" href="/assets/bg-restaurant-staff.jpg" />
+  <link rel="preload" as="image" href="/assets/showcase_image1.png" />
   <link rel="stylesheet" href="/css/style.css" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -12,13 +14,232 @@
     href="https://fonts.googleapis.com/css2?family=Satisfy&display=swap"
     rel="stylesheet"
   />
+  <style>
+    /* THERMAL BILLING PRINTER PRELOADER (PROFESSIONAL SLATE & ROYAL BLUE) */
+    .tb-preloader {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background:
+        radial-gradient(circle at 20% 15%, rgba(37, 99, 235, 0.08), transparent 45%),
+        radial-gradient(circle at 85% 85%, rgba(15, 23, 42, 0.06), transparent 45%),
+        #f1f5f9;
+      backdrop-filter: blur(10px);
+      transition: opacity 0.35s ease, visibility 0.35s ease;
+    }
+    .tb-preloader.is-hidden {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+    .tb-printer-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+      padding: 24px 28px;
+      border-radius: 22px;
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      box-shadow: 0 20px 44px rgba(15, 23, 42, 0.09);
+    }
+    .tb-printer-stage {
+      position: relative;
+      width: 156px;
+      height: 112px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-start;
+      overflow: hidden;
+      padding-top: 26px;
+    }
+    .tb-receipt-paper {
+      width: 108px;
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      border-top: none;
+      border-radius: 0 0 8px 8px;
+      padding: 8px 10px 10px;
+      box-shadow: 0 6px 14px rgba(15, 23, 42, 0.07);
+      transform: translateY(-58px);
+      animation: tbReceiptFeed 1.65s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+      z-index: 1;
+    }
+    .tb-receipt-brand {
+      height: 6px;
+      width: 58%;
+      margin: 0 auto 7px;
+      border-radius: 999px;
+      background: #2563eb;
+    }
+    .tb-receipt-line {
+      height: 4px;
+      border-radius: 999px;
+      background: #cbd5e1;
+      margin-bottom: 5px;
+    }
+    .tb-receipt-line.is-short {
+      width: 66%;
+    }
+    .tb-receipt-line.is-med {
+      width: 82%;
+    }
+    .tb-receipt-total {
+      margin-top: 6px;
+      padding-top: 5px;
+      border-top: 1px dashed #94a3b8;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .tb-receipt-total span:first-child {
+      width: 36%;
+      height: 4px;
+      border-radius: 999px;
+      background: #475569;
+    }
+    .tb-receipt-total span:last-child {
+      width: 28%;
+      height: 5px;
+      border-radius: 999px;
+      background: #0f766e;
+    }
+    .tb-printer-body {
+      position: absolute;
+      top: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 144px;
+      height: 36px;
+      border-radius: 12px;
+      background: linear-gradient(180deg, #1e293b 0%, #0f172a 100%);
+      box-shadow: 0 8px 18px rgba(15, 23, 42, 0.18);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      padding: 6px 12px 7px;
+      z-index: 2;
+    }
+    .tb-printer-led-row {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .tb-printer-dots {
+      display: flex;
+      gap: 5px;
+    }
+    .tb-printer-dots i {
+      display: block;
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: #38bdf8;
+      animation: tbLedPulse 1.1s ease-in-out infinite;
+    }
+    .tb-printer-dots i:nth-child(2) {
+      background: #10b981;
+      animation-delay: 0.25s;
+    }
+    .tb-printer-slot {
+      width: 116px;
+      height: 6px;
+      border-radius: 999px;
+      background: #020617;
+      border: 1px solid #334155;
+      position: relative;
+      overflow: hidden;
+    }
+    .tb-printer-head-beam {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      width: 34px;
+      background: linear-gradient(90deg, transparent, rgba(59, 130, 246, 0.85), transparent);
+      animation: tbHeadScan 1.65s ease-in-out infinite;
+    }
+    .tb-preloader-title {
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: #0f172a;
+      letter-spacing: -0.01em;
+    }
+    .tb-preloader-sub {
+      font-size: 0.76rem;
+      font-weight: 500;
+      color: #475569;
+    }
+    @keyframes tbReceiptFeed {
+      0% {
+        transform: translateY(-56px);
+        opacity: 0.35;
+      }
+      20% {
+        opacity: 1;
+      }
+      72% {
+        transform: translateY(10px);
+        opacity: 1;
+      }
+      100% {
+        transform: translateY(24px);
+        opacity: 0;
+      }
+    }
+    @keyframes tbHeadScan {
+      0% { left: -34px; }
+      50% { left: 100%; }
+      100% { left: -34px; }
+    }
+    @keyframes tbLedPulse {
+      0%, 100% { opacity: 0.45; transform: scale(0.92); }
+      50% { opacity: 1; transform: scale(1.08); }
+    }
+  </style>
 </head>
 <body>
+
+  <!-- THERMAL BILLING PRINTER PRELOADER -->
+  <div id="tbPreloader" class="tb-preloader" role="status" aria-live="polite" aria-label="Printing counter workspace">
+    <div class="tb-printer-wrap">
+      <div class="tb-printer-stage" aria-hidden="true">
+        <div class="tb-printer-body">
+          <div class="tb-printer-led-row">
+            <div class="tb-printer-dots">
+              <i></i>
+              <i></i>
+            </div>
+          </div>
+          <div class="tb-printer-slot">
+            <div class="tb-printer-head-beam"></div>
+          </div>
+        </div>
+        <div class="tb-receipt-paper">
+          <div class="tb-receipt-brand"></div>
+          <div class="tb-receipt-line is-med"></div>
+          <div class="tb-receipt-line"></div>
+          <div class="tb-receipt-line is-short"></div>
+          <div class="tb-receipt-total">
+            <span></span>
+            <span></span>
+          </div>
+        </div>
+      </div>
+      <div class="tb-preloader-title">TableBook.Site</div>
+      <div class="tb-preloader-sub">Preparing, Please do not refresh the page.</div>
+    </div>
+  </div>
 
   <!-- TOP NAVIGATION BAR -->
   <header class="navbar">
     <button type="button" class="brand brand-btn" onclick="switchScreen('overview')" aria-label="TableBook Home">
-      <img src="/assets/TextIcon.png" alt="TableBook" class="brand-wordmark-img" />
+      <img src="/assets/TextIcon.png" alt="TableBook" class="brand-wordmark-img" decoding="async" />
     </button>
 
     <nav class="nav-links" aria-label="Primary Navigation">
@@ -78,7 +299,7 @@
   <div class="mobile-drawer-backdrop" id="mobileDrawerBackdrop" onclick="closeMobileMenu()" aria-hidden="true"></div>
   <aside class="mobile-side-drawer" id="mobileSideMenu" aria-label="Mobile Navigation Menu" aria-hidden="true">
     <div class="mobile-drawer-header">
-      <img src="/assets/TextIcon.png" alt="TableBook" class="brand-wordmark-img" />
+      <img src="/assets/TextIcon.png" alt="TableBook" class="brand-wordmark-img" decoding="async" />
       <button type="button" class="close-btn" aria-label="Close navigation menu" onclick="closeMobileMenu()">&times;</button>
     </div>
 
@@ -95,7 +316,7 @@
   <!-- SINGLE-SCREEN MAIN PANEL -->
   <main class="hero" id="top">
     <div class="fixed-bg-shape" aria-hidden="true">
-      <img src="/assets/bg-restaurant-staff.jpg" alt="" />
+      <img src="/assets/bg-restaurant-staff.jpg" alt="" decoding="async" fetchpriority="high" />
     </div>
 
     <!-- SCREEN 1: OVERVIEW (DEFAULT) -->
@@ -197,6 +418,8 @@
               class="png-slide active"
               data-tag="Tables Management"
               data-title="Sections and Tables Management Terminal"
+              decoding="async"
+              fetchpriority="high"
             />
             <img
               src="/assets/showcase_image2.png"
@@ -204,6 +427,7 @@
               class="png-slide"
               data-tag="Easy Cart Punch"
               data-title="Order Cart, KOT, Split Bill and print"
+              decoding="async"
             />
             <img
               src="/assets/showcase_image5.png"
@@ -211,6 +435,7 @@
               class="png-slide"
               data-tag="Fast KOT &amp; Bill Print"
               data-title="Fast Bill Printing, KOT and Split Bills"
+              decoding="async"
             />
             <img
               src="/assets/showcase_image3.png"
@@ -218,6 +443,7 @@
               class="png-slide"
               data-tag="Product Analytics"
               data-title="Top Selling Products And Analytics"
+              decoding="async"
             />
             <img
               src="/assets/showcase_image4.png"
@@ -225,6 +451,7 @@
               class="png-slide"
               data-tag="Daily Sales Reports"
               data-title="Daily &amp; Date-Wise Sales Reports"
+              decoding="async"
             />
           </div>
 
@@ -306,7 +533,7 @@
                 </svg>
               </div>
               <div class="tb-card-content">
-                <h3>Daily Sells Reports</h3>
+                <h3>Daily Sales Reports</h3>
                 <p>Track daily sales totals, top-moving items, and performance trends clearly.</p>
               </div>
             </article>
@@ -429,111 +656,529 @@
       </div>
     </div>
 
-    <!-- SCREEN 3: PRICING -->
+    <!-- SCREEN 3: PRICING (CHOOSE YOUR PLAN + PROFESSIONAL BACKDROP + UNIFORM CARDS) -->
     <div class="screen-panel" id="screen-pricing">
-      <div class="tb-pricing-sheet">
-        <div class="tb-pricing-head">
-          <h2>Choose Your Setup</h2>
-          <p>
-            Every feature unlocked for fast restaurant, hotel, and counter billing
-          </p>
-        </div>
+      <style>
+        #screen-pricing .tb-pricing-v9 {
+          width: 100%;
+          max-width: 1160px;
+          margin: 0 auto;
+          padding: 18px 16px 26px;
+          box-sizing: border-box;
+        }
+        #screen-pricing .tb-p9-surface {
+          background:
+            radial-gradient(circle at 15% 10%, rgba(37, 99, 235, 0.08), transparent 45%),
+            radial-gradient(circle at 88% 85%, rgba(15, 23, 42, 0.06), transparent 48%),
+            linear-gradient(180deg, #f8fafc 0%, #eef2f6 100%);
+          border: 1px solid #dbe3ec;
+          border-radius: 24px;
+          padding: 28px 22px 26px;
+          box-shadow: 0 14px 36px rgba(15, 23, 42, 0.06);
+        }
+        #screen-pricing .tb-p9-head {
+          text-align: center;
+          margin-bottom: 24px;
+        }
+        #screen-pricing .tb-p9-head h2 {
+          margin: 0 0 6px;
+          font-size: clamp(1.55rem, 2.5vw, 2.05rem);
+          font-weight: 800;
+          color: #0f172a;
+          letter-spacing: -0.02em;
+        }
+        #screen-pricing .tb-p9-head p {
+          margin: 0 auto;
+          max-width: 600px;
+          font-size: 0.92rem;
+          color: #475569;
+          line-height: 1.45;
+        }
+        #screen-pricing .tb-p9-grid {
+          display: grid;
+          grid-template-columns: repeat(3, minmax(0, 1fr));
+          gap: 18px;
+          align-items: stretch;
+        }
+        #screen-pricing .tb-p9-card {
+          position: relative;
+          display: flex;
+          flex-direction: column;
+          background: #ffffff;
+          border: 1px solid #cbd5e1;
+          border-radius: 18px;
+          padding: 20px 18px 18px;
+          box-shadow: 0 8px 22px rgba(15, 23, 42, 0.05);
+          transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+        }
+        #screen-pricing .tb-p9-card:hover {
+          transform: translateY(-3px);
+          box-shadow: 0 16px 32px rgba(15, 23, 42, 0.09);
+          border-color: #93c5fd;
+        }
+        #screen-pricing .tb-p9-top {
+          padding-bottom: 12px;
+          border-bottom: 1px solid #e2e8f0;
+        }
+        #screen-pricing .tb-p9-name {
+          margin: 0 0 6px;
+          font-size: 1.2rem;
+          font-weight: 800;
+          color: #0f172a;
+        }
+        #screen-pricing .tb-p9-price {
+          font-size: 2rem;
+          font-weight: 900;
+          line-height: 1.05;
+          color: #0f172a;
+          letter-spacing: -0.03em;
+        }
+        #screen-pricing .tb-p9-charge-tag {
+          display: inline-block;
+          margin-top: 6px;
+          font-size: 0.75rem;
+          font-weight: 700;
+          color: #1d4ed8;
+          background: #eff6ff;
+          border: 1px solid #bfdbfe;
+          padding: 3px 9px;
+          border-radius: 6px;
+        }
+        #screen-pricing .tb-p9-list {
+          list-style: none;
+          margin: 14px 0 16px;
+          padding: 0;
+          display: flex;
+          flex-direction: column;
+          gap: 8px;
+          flex: 1;
+        }
+        #screen-pricing .tb-p9-list li {
+          display: flex;
+          align-items: center;
+          gap: 9px;
+          font-size: 0.85rem;
+          font-weight: 500;
+          color: #1e293b;
+          line-height: 1.3;
+        }
+        #screen-pricing .tb-p9-list li.is-excluded {
+          color: #94a3b8;
+        }
+        #screen-pricing .tb-p9-badge {
+          width: 18px;
+          height: 18px;
+          border-radius: 6px;
+          display: inline-flex;
+          align-items: center;
+          justify-content: center;
+          flex-shrink: 0;
+        }
+        #screen-pricing .tb-p9-badge.is-check {
+          background: #dcfce7;
+          color: #16a34a;
+        }
+        #screen-pricing .tb-p9-badge.is-cross {
+          background: #f1f5f9;
+          color: #94a3b8;
+        }
+        #screen-pricing .tb-p9-badge svg {
+          width: 12px;
+          height: 12px;
+        }
+        #screen-pricing .tb-p9-breakup {
+          background: #f8fafc;
+          border: 1px solid #e2e8f0;
+          border-radius: 12px;
+          padding: 0 12px;
+          margin-bottom: 12px;
+          overflow: hidden;
+        }
+        #screen-pricing .tb-p9-row {
+          display: flex;
+          align-items: center;
+          justify-content: space-between;
+          gap: 12px;
+          padding: 8px 0;
+          border-bottom: 1px solid #e2e8f0;
+          font-size: 0.78rem;
+          font-weight: 600;
+          color: #475569;
+        }
+        #screen-pricing .tb-p9-row:last-child {
+          border-bottom: none;
+        }
+        #screen-pricing .tb-p9-label-col {
+          display: flex;
+          flex-direction: column;
+          align-items: flex-start;
+          text-align: left;
+          line-height: 1.2;
+        }
+        #screen-pricing .tb-p9-title {
+          font-size: 0.78rem;
+          font-weight: 600;
+          color: #475569;
+        }
+        #screen-pricing .tb-p9-sub {
+          font-size: 0.68rem;
+          font-weight: 500;
+          color: #64748b;
+          margin-top: 2px;
+        }
+        #screen-pricing .tb-p9-val {
+          font-size: 0.78rem;
+          font-weight: 600;
+          color: #475569;
+          text-align: right;
+          white-space: nowrap;
+        }
+        #screen-pricing .tb-p9-row.is-coupon .tb-p9-title,
+        #screen-pricing .tb-p9-row.is-coupon .tb-p9-sub,
+        #screen-pricing .tb-p9-row.is-coupon .tb-p9-val {
+          color: #065f46;
+        }
+        #screen-pricing .tb-p9-row.is-total {
+          margin: 0 -12px;
+          padding: 9px 12px;
+          background: #eff6ff;
+          border-top: 1px solid #bfdbfe;
+          border-bottom: none;
+        }
+        #screen-pricing .tb-p9-row.is-total .tb-p9-title,
+        #screen-pricing .tb-p9-row.is-total .tb-p9-val {
+          font-size: 0.78rem;
+          font-weight: 600;
+          color: #1d4ed8;
+        }
+        #screen-pricing .tb-p9-btn {
+          width: 100%;
+          padding: 10px 14px;
+          border-radius: 11px;
+          font-size: 0.9rem;
+          font-weight: 700;
+          cursor: pointer;
+          border: 1.5px solid #2563eb;
+          background: #2563eb;
+          color: #ffffff;
+          transition: background 0.18s ease, color 0.18s ease;
+        }
+        #screen-pricing .tb-p9-btn:hover {
+          background: #1d4ed8;
+          border-color: #1d4ed8;
+        }
+        @media (max-width: 920px) {
+          #screen-pricing .tb-p9-surface {
+            padding: 20px 14px;
+            border-radius: 18px;
+          }
+          #screen-pricing .tb-p9-grid {
+            grid-template-columns: 1fr;
+            max-width: 440px;
+            margin: 0 auto;
+          }
+        }
+      </style>
 
-        <div class="tb-pricing-cards">
-          <article class="tb-pkg-card is-blue" data-plan="Base Plan ₹0 + 1-Year Subscription ₹2,499">
-            <div class="tb-pkg-top">
-              <h3 class="tb-pkg-name">Base Plan</h3>
-              <div class="tb-pkg-price">₹0</div>
-              <div class="tb-pkg-sub">Single Outlet &bull; All Features</div>
-            </div>
+      <div class="tb-pricing-v9">
+        <div class="tb-p9-surface">
+          <div class="tb-p9-head">
+            <h2>Choose Your Plan</h2>
+            <p>Select the setup plan that fits your restaurant or hotel counter, with transparent one-time installation and annual subscription charges.</p>
+          </div>
 
-            <ul class="tb-pkg-list">
-              <li>All TableBook features included</li>
-              <li>1 Outlet installation</li>
-              <li>Remote installation</li>
-              <li>24/7 Customer support</li>
-              <li>7 Days refund policy</li>
-            </ul>
+          <div class="tb-p9-grid">
+            <!-- CARD 1: BASE PLAN -->
+            <article class="tb-p9-card" data-plan="Base Plan — Installation ₹0 + Subscription ₹2,499 = Total ₹2,499">
+              <div class="tb-p9-top">
+                <h3 class="tb-p9-name">Base Plan</h3>
+                <div class="tb-p9-price">₹0</div>
+                <span class="tb-p9-charge-tag">One-Time Installation Charges</span>
+              </div>
 
-            <div class="tb-pkg-footer">
-              <div class="tb-pkg-sub-price">1-Year Subscription: ₹2,499</div>
+              <ul class="tb-p9-list">
+                <li>
+                  <span class="tb-p9-badge is-check" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12" /></svg>
+                  </span>
+                  <span>All TableBook features included</span>
+                </li>
+                <li>
+                  <span class="tb-p9-badge is-check" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12" /></svg>
+                  </span>
+                  <span>24/7 Customer support</span>
+                </li>
+                <li>
+                  <span class="tb-p9-badge is-check" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12" /></svg>
+                  </span>
+                  <span>7 Days refund policy</span>
+                </li>
+                <li>
+                  <span class="tb-p9-badge is-check" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12" /></svg>
+                  </span>
+                  <span>Single outlet installation</span>
+                </li>
+                <li class="is-excluded">
+                  <span class="tb-p9-badge is-cross" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18" /><line x1="6" y1="6" x2="18" y2="18" /></svg>
+                  </span>
+                  <span>Support team visit for setup</span>
+                </li>
+                <li class="is-excluded">
+                  <span class="tb-p9-badge is-cross" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18" /><line x1="6" y1="6" x2="18" y2="18" /></svg>
+                  </span>
+                  <span>Free Initial Catalog Upload</span>
+                </li>
+                <li class="is-excluded">
+                  <span class="tb-p9-badge is-cross" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18" /><line x1="6" y1="6" x2="18" y2="18" /></svg>
+                  </span>
+                  <span>One Day Training Session</span>
+                </li>
+              </ul>
+
+              <div class="tb-p9-breakup">
+                <div class="tb-p9-row">
+                  <div class="tb-p9-label-col">
+                    <span class="tb-p9-title">Installation Charges</span>
+                    <span class="tb-p9-sub">One Time Pay Only</span>
+                  </div>
+                  <span class="tb-p9-val">₹0</span>
+                </div>
+
+                <div class="tb-p9-row is-coupon">
+                  <div class="tb-p9-label-col">
+                    <span class="tb-p9-title">Coupon Code</span>
+                    <span class="tb-p9-sub">Discount on installation</span>
+                  </div>
+                  <span class="tb-p9-val">₹0</span>
+                </div>
+
+                <div class="tb-p9-row">
+                  <div class="tb-p9-label-col">
+                    <span class="tb-p9-title">Subscription Charges</span>
+                    <span class="tb-p9-sub">1 Year (Renewal required)</span>
+                  </div>
+                  <span class="tb-p9-val">₹2,499</span>
+                </div>
+
+                <div class="tb-p9-row is-total">
+                  <span class="tb-p9-title">Total Charges</span>
+                  <span class="tb-p9-val">₹2,499</span>
+                </div>
+              </div>
+
               <button
                 type="button"
-                class="tb-pkg-btn is-light"
-                onclick="selectPlanAndOpenDemo('Base Plan ₹0 + 1-Year Subscription ₹2,499')"
+                class="tb-p9-btn"
+                onclick="selectPlanAndOpenDemo('Base Plan — Installation ₹0 + Subscription ₹2,499 = Total ₹2,499')"
               >
                 Book Demo
               </button>
-            </div>
-          </article>
+            </article>
 
-          <article class="tb-pkg-card is-white" data-plan="Pro Setup ₹1,999 + 1-Year Subscription ₹2,499">
-            <div class="tb-pkg-top">
-              <h3 class="tb-pkg-name">Pro Setup</h3>
-              <div class="tb-pkg-price">₹1,999</div>
-              <div class="tb-pkg-sub">Single Outlet &bull; All Features</div>
-            </div>
+            <!-- CARD 2: PRO PLAN -->
+            <article class="tb-p9-card" data-plan="Pro Plan — Installation ₹1,999 (Coupon -₹199 = ₹1,800) + Subscription ₹2,499 = Total ₹4,299">
+              <div class="tb-p9-top">
+                <h3 class="tb-p9-name">Pro Plan</h3>
+                <div class="tb-p9-price">₹1,999</div>
+                <span class="tb-p9-charge-tag">One-Time Installation Charges</span>
+              </div>
 
-            <ul class="tb-pkg-list">
-              <li>All TableBook features included</li>
-              <li>1 Outlet installation</li>
-              <li>Support team visit for setup</li>
-              <li>Free Initial Catalog Upload</li>
-              <li>24/7 Customer support</li>
-              <li>7 Days refund policy</li>
-            </ul>
+              <ul class="tb-p9-list">
+                <li>
+                  <span class="tb-p9-badge is-check" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12" /></svg>
+                  </span>
+                  <span>All TableBook features included</span>
+                </li>
+                <li>
+                  <span class="tb-p9-badge is-check" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12" /></svg>
+                  </span>
+                  <span>24/7 Customer support</span>
+                </li>
+                <li>
+                  <span class="tb-p9-badge is-check" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12" /></svg>
+                  </span>
+                  <span>7 Days refund policy</span>
+                </li>
+                <li>
+                  <span class="tb-p9-badge is-check" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12" /></svg>
+                  </span>
+                  <span>Single outlet installation</span>
+                </li>
+                <li>
+                  <span class="tb-p9-badge is-check" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12" /></svg>
+                  </span>
+                  <span>Support team visit for setup</span>
+                </li>
+                <li>
+                  <span class="tb-p9-badge is-check" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12" /></svg>
+                  </span>
+                  <span>Free Initial Catalog Upload</span>
+                </li>
+                <li>
+                  <span class="tb-p9-badge is-check" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12" /></svg>
+                  </span>
+                  <span>One Day Training Session</span>
+                </li>
+              </ul>
 
-            <div class="tb-pkg-footer">
-              <div class="tb-pkg-sub-price">1-Year Subscription: ₹2,499</div>
+              <div class="tb-p9-breakup">
+                <div class="tb-p9-row">
+                  <div class="tb-p9-label-col">
+                    <span class="tb-p9-title">Installation Charges</span>
+                    <span class="tb-p9-sub">One Time Pay Only</span>
+                  </div>
+                  <span class="tb-p9-val">₹1,999</span>
+                </div>
+
+                <div class="tb-p9-row is-coupon">
+                  <div class="tb-p9-label-col">
+                    <span class="tb-p9-title">Coupon Code</span>
+                    <span class="tb-p9-sub">Discount on installation</span>
+                  </div>
+                  <span class="tb-p9-val">-₹199</span>
+                </div>
+
+                <div class="tb-p9-row">
+                  <div class="tb-p9-label-col">
+                    <span class="tb-p9-title">Subscription Charges</span>
+                    <span class="tb-p9-sub">1 Year (Renewal required)</span>
+                  </div>
+                  <span class="tb-p9-val">₹2,499</span>
+                </div>
+
+                <div class="tb-p9-row is-total">
+                  <span class="tb-p9-title">Total Charges</span>
+                  <span class="tb-p9-val">₹4,299</span>
+                </div>
+              </div>
+
               <button
                 type="button"
-                class="tb-pkg-btn is-muted"
-                onclick="selectPlanAndOpenDemo('Pro Setup ₹1,999 + 1-Year Subscription ₹2,499')"
+                class="tb-p9-btn"
+                onclick="selectPlanAndOpenDemo('Pro Plan — Installation ₹1,999 (Coupon -₹199 = ₹1,800) + Subscription ₹2,499 = Total ₹4,299')"
               >
                 Book Demo
               </button>
-            </div>
-          </article>
+            </article>
 
-          <article class="tb-pkg-card is-white" data-plan="Multi-Outlet ₹7,999 + 1-Year Subscription ₹2,499">
-            <div class="tb-pkg-top">
-              <h3 class="tb-pkg-name">Multi-Outlet</h3>
-              <div class="tb-pkg-price">₹7,999</div>
-              <div class="tb-pkg-sub">Up to 5 Outlets &bull; All Features</div>
-            </div>
+            <!-- CARD 3: MULTI-OUTLET -->
+            <article class="tb-p9-card" data-plan="Multi-Outlet — Installation ₹7,999 (Coupon -₹499 = ₹7,500) + Subscription ₹2,499 = Total ₹9,999">
+              <div class="tb-p9-top">
+                <h3 class="tb-p9-name">Multi-Outlet</h3>
+                <div class="tb-p9-price">₹7,999</div>
+                <span class="tb-p9-charge-tag">One-Time Installation Charges</span>
+              </div>
 
-            <ul class="tb-pkg-list">
-              <li>All TableBook features included</li>
-              <li>Up to 5 outlets installation</li>
-              <li>Support team visit for setup</li>
-              <li>Free Initial Catalog Upload</li>
-              <li>24/7 Customer support</li>
-              <li>7 Days refund policy</li>
-            </ul>
+              <ul class="tb-p9-list">
+                <li>
+                  <span class="tb-p9-badge is-check" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12" /></svg>
+                  </span>
+                  <span>All TableBook features included</span>
+                </li>
+                <li>
+                  <span class="tb-p9-badge is-check" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12" /></svg>
+                  </span>
+                  <span>24/7 Customer support</span>
+                </li>
+                <li>
+                  <span class="tb-p9-badge is-check" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12" /></svg>
+                  </span>
+                  <span>7 Days refund policy</span>
+                </li>
+                <li>
+                  <span class="tb-p9-badge is-check" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12" /></svg>
+                  </span>
+                  <span>Up to 5 outlets installation</span>
+                </li>
+                <li>
+                  <span class="tb-p9-badge is-check" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12" /></svg>
+                  </span>
+                  <span>Support team visit for setup</span>
+                </li>
+                <li>
+                  <span class="tb-p9-badge is-check" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12" /></svg>
+                  </span>
+                  <span>Free Initial Catalog Upload</span>
+                </li>
+                <li>
+                  <span class="tb-p9-badge is-check" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12" /></svg>
+                  </span>
+                  <span>One Day Training Session</span>
+                </li>
+              </ul>
 
-            <div class="tb-pkg-footer">
-              <div class="tb-pkg-sub-price">1-Year Subscription: ₹2,499</div>
+              <div class="tb-p9-breakup">
+                <div class="tb-p9-row">
+                  <div class="tb-p9-label-col">
+                    <span class="tb-p9-title">Installation Charges</span>
+                    <span class="tb-p9-sub">One Time Pay Only</span>
+                  </div>
+                  <span class="tb-p9-val">₹7,999</span>
+                </div>
+
+                <div class="tb-p9-row is-coupon">
+                  <div class="tb-p9-label-col">
+                    <span class="tb-p9-title">Coupon Code</span>
+                    <span class="tb-p9-sub">Discount on installation</span>
+                  </div>
+                  <span class="tb-p9-val">-₹499</span>
+                </div>
+
+                <div class="tb-p9-row">
+                  <div class="tb-p9-label-col">
+                    <span class="tb-p9-title">Subscription Charges</span>
+                    <span class="tb-p9-sub">1 Year (Renewal required)</span>
+                  </div>
+                  <span class="tb-p9-val">₹2,499</span>
+                </div>
+
+                <div class="tb-p9-row is-total">
+                  <span class="tb-p9-title">Total Charges</span>
+                  <span class="tb-p9-val">₹9,999</span>
+                </div>
+              </div>
+
               <button
                 type="button"
-                class="tb-pkg-btn is-muted"
-                onclick="selectPlanAndOpenDemo('Multi-Outlet ₹7,999 + 1-Year Subscription ₹2,499')"
+                class="tb-p9-btn"
+                onclick="selectPlanAndOpenDemo('Multi-Outlet — Installation ₹7,999 (Coupon -₹499 = ₹7,500) + Subscription ₹2,499 = Total ₹9,999')"
               >
                 Book Demo
               </button>
-            </div>
-          </article>
+            </article>
+          </div>
         </div>
       </div>
     </div>
 
-    <!-- SCREEN 4: USER GUIDE -->
-    <div class="screen-panel" id="screen-guide">
-      <div class="guide-sheet">
+   <!-- SCREEN 4: USER GUIDE -->
+    <div class="screen-panel active" id="screen-guide">
+      <div class="guide-sheet" id="guideSheet">
         <div class="guide-header">
           <div>
             <h2>User Guide &amp; Video Tutorials</h2>
             <p class="section-desc">
-              Click any topic (1–11) to watch in the built-in player or open directly in YouTube.
+              Click any topic (1–11) to load the video in the player or open directly in YouTube.
             </p>
           </div>
           <button
@@ -566,27 +1211,36 @@
                 >
                   &larr; Back
                 </button>
-                <span class="guide-player-badge" id="guideActiveNumber">1</span>
                 <div class="guide-player-titles">
-                  <h3 id="guideActiveTitleEn">How to download and install</h3>
-                  <p id="guideActiveTitleHi">डाउनलोड और इंस्टॉल कैसे करें</p>
                 </div>
               </div>
 
-              <div class="guide-webview-frame" id="guideWebViewContainer">
+              <!-- EMPTY PLACEHOLDER WITH ANIMATED WAITING / SELECTION SVG ICON -->
+              <div class="guide-empty-state" id="guideEmptyState">
+                <div class="guide-waiting-icon-wrap" aria-hidden="true">
+                  <svg class="guide-waiting-svg" viewBox="0 0 64 64" fill="none">
+                    <circle class="guide-ring-outer" cx="32" cy="32" r="26" stroke="#93c5fd" stroke-width="2.2" stroke-dasharray="6 6" />
+                    <circle class="guide-ring-pulse" cx="32" cy="32" r="20" stroke="#2563eb" stroke-width="1.6" opacity="0.35" />
+                    <rect class="guide-screen-box" x="15" y="19" width="34" height="24" rx="5" fill="#eff6ff" stroke="#2563eb" stroke-width="2.2" />
+                    <polygon class="guide-play-triangle" points="29,26 39,31 29,36" fill="#2563eb" />
+                    <path class="guide-pointer-cursor" d="M40 35L51 42L45.5 43.8L48 50L44.8 51.4L42.2 45.2L38 48.5V35Z" fill="#0f172a" stroke="#ffffff" stroke-width="1.5" stroke-linejoin="round" />
+                  </svg>
+                </div>
+                <p class="guide-empty-label">No Video Selected</p>
+              </div>
+
+              <!-- EMBEDDED YOUTUBE PLACEHOLDER (LOADED ON LIST CLICK WITHOUT AUTOPLAY) -->
+              <div class="guide-webview-frame" id="guideWebViewContainer" hidden>
                 <iframe
                   id="guideYouTubeIframe"
                   title="YouTube Guide Video Player"
                   src=""
-                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                  allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
                   allowfullscreen
                 ></iframe>
               </div>
 
               <div class="guide-player-footer">
-                <span class="guide-player-hint" id="guideLaunchStatus">
-                  Playing in WebView player. On mobile, tap "Open in YouTube App" to launch the app if installed.
-                </span>
               </div>
             </div>
           </div>
@@ -934,5 +1588,51 @@
 
   <script>window.TABLEBOOK_INITIAL_SCREEN = "overview";</script>
   <script src="/js/main.js"></script>
+  <script>
+    (function () {
+      const loader = document.getElementById("tbPreloader");
+      if (!loader) return;
+
+      function waitForImages() {
+        const imgs = Array.from(document.querySelectorAll("img"));
+        return Promise.all(
+          imgs.map((img) => {
+            if (img.complete && img.naturalWidth > 0) {
+              return img.decode ? img.decode().catch(() => {}) : Promise.resolve();
+            }
+            return new Promise((resolve) => {
+              const done = () => {
+                if (img.decode) {
+                  img.decode().catch(() => {}).finally(resolve);
+                } else {
+                  resolve();
+                }
+              };
+              img.addEventListener("load", done, { once: true });
+              img.addEventListener("error", resolve, { once: true });
+            });
+          })
+        );
+      }
+
+      const pageLoaded = new Promise((resolve) => {
+        if (document.readyState === "complete") {
+          resolve();
+        } else {
+          window.addEventListener("load", resolve, { once: true });
+        }
+      });
+
+      const safetyTimer = new Promise((resolve) => setTimeout(resolve, 6000));
+
+      Promise.race([
+        Promise.all([pageLoaded, waitForImages()]),
+        safetyTimer
+      ]).then(() => {
+        loader.classList.add("is-hidden");
+        setTimeout(() => loader.remove(), 400);
+      });
+    })();
+  </script>
 </body>
 </html>

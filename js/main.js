@@ -75,6 +75,14 @@ function isAnyModalOpen() {
   );
 }
 
+function stopAllVideoIframes() {
+  stopGuideIframePlayback();
+  const downloadIframeEl = document.getElementById("downloadGuideIframe");
+  if (downloadIframeEl) {
+    downloadIframeEl.src = "";
+  }
+}
+
 // HEADER SCREEN SWITCHER
 function switchScreen(screenName, options = {}) {
   const target = normalizeScreenName(screenName);
@@ -82,6 +90,7 @@ function switchScreen(screenName, options = {}) {
 
   const targetPanel = document.getElementById(`screen-${target}`);
   if (!targetPanel && window.location.protocol !== "file:") {
+    stopAllVideoIframes();
     window.location.href = getTargetUrlForScreen(target);
     return;
   }
@@ -100,12 +109,9 @@ function switchScreen(screenName, options = {}) {
   }
 
   if (target === "guide") {
-    if (showGuidePlayerOnMobile && isMobileGuideViewport()) {
-      setMobileGuidePlayerOpen(true);
-    } else {
-      setMobileGuidePlayerOpen(false);
-    }
+    startCleanGuideScreen(Boolean(showGuidePlayerOnMobile && isMobileGuideViewport()));
   } else {
+    stopGuideIframePlayback();
     setMobileGuidePlayerOpen(false);
   }
 
@@ -113,6 +119,14 @@ function switchScreen(screenName, options = {}) {
     updateScreenUrl(target, replaceUrl);
   }
 }
+
+window.addEventListener("pagehide", stopAllVideoIframes);
+window.addEventListener("beforeunload", stopAllVideoIframes);
+document.addEventListener("visibilitychange", () => {
+  if (document.hidden) {
+    stopAllVideoIframes();
+  }
+});
 
 window.addEventListener("popstate", (event) => {
   const state = event.state;
@@ -130,8 +144,12 @@ window.addEventListener("popstate", (event) => {
 });
 
 function initScreenFromUrl() {
+  stopAllVideoIframes();
   const initialScreen = getScreenFromUrl();
   switchScreen(initialScreen, { updateUrl: false, showGuidePlayerOnMobile: false });
+  if (initialScreen === "guide") {
+    startCleanGuideScreen(false);
+  }
 }
 
 if (document.readyState === "loading") {
@@ -139,6 +157,14 @@ if (document.readyState === "loading") {
 } else {
   initScreenFromUrl();
 }
+
+window.addEventListener("pageshow", () => {
+  if (getScreenFromUrl() === "guide") {
+    startCleanGuideScreen(false);
+  } else {
+    stopAllVideoIframes();
+  }
+});
 
 // CLICK-TO-COPY SUPPORT PHONE NUMBER
 const phoneCopyTimers = new WeakMap();
@@ -191,6 +217,7 @@ async function copyPhoneNumber(phoneText, buttonEl) {
 
 // MOBILE SIDE MENU CONTROLS
 function openMobileMenu() {
+  stopGuideIframePlayback();
   const drawer = document.getElementById("mobileSideMenu");
   const backdrop = document.getElementById("mobileDrawerBackdrop");
   const menuBtn = document.getElementById("mobileMenuBtn");
@@ -396,6 +423,7 @@ function resetDownloadDialogState() {
 }
 
 function openDownloadDialog(type = "full") {
+  stopGuideIframePlayback();
   const modal = document.getElementById("downloadDialogModal");
   if (!modal) return;
 
@@ -560,6 +588,7 @@ function showDemoDoneScreen() {
 }
 
 function openDemoModal(keepSelectedPlan = false) {
+  stopGuideIframePlayback();
   if (!demoModal) return;
   if (!keepSelectedPlan) {
     selectedDemoPlan = DEFAULT_NO_PLAN_LABEL;
@@ -715,7 +744,6 @@ function openDemoWhatsAppFallback() {
 }
 
 // 4. USER GUIDE VIDEOS LIST (ENGLISH + HINDI + NUMBERING 1-11 + WEBVIEW / PLAYLIST LAUNCH)
-// Replace with your real TableBook YouTube playlist ID when ready
 const GUIDE_PLAYLIST_ID = "YOUR_PLAYLIST_ID";
 
 const GUIDE_VIDEOS = [
@@ -729,65 +757,65 @@ const GUIDE_VIDEOS = [
     number: 2,
     titleEn: "Table & section creation",
     titleHi: "टेबल और सेक्शन कैसे बनाएं",
-    videoId: "dQw4w9WgXcQ"
+    videoId: ""
   },
   {
     number: 3,
     titleEn: "Products & Groups Creation",
     titleHi: "प्रोडक्ट्स और ग्रुप्स कैसे बनाएं",
-    videoId: "u0cPWB-HVVo"
+    videoId: ""
   },
   {
     number: 4,
     titleEn: "Staff and Waiter Creation",
     titleHi: "स्टाफ और वेटर कैसे बनाएं",
-    videoId: "dQw4w9WgXcQ"
+    videoId: ""
   },
   {
     number: 5,
     titleEn: "Print Your 1st Bill",
     titleHi: "पहला बिल प्रिंट कैसे करें",
-    videoId: "dQw4w9WgXcQ"
+    videoId: ""
   },
   {
     number: 6,
     titleEn: "Printer Settings",
     titleHi: "प्रिंटर सेटिंग्स कैसे करें",
-    videoId: "dQw4w9WgXcQ"
+    videoId: ""
   },
   {
     number: 7,
     titleEn: "Print KOT",
     titleHi: "केओटी (KOT) प्रिंट कैसे करें",
-    videoId: "dQw4w9WgXcQ"
+    videoId: ""
   },
   {
     number: 8,
     titleEn: "Discount and Settlement",
     titleHi: "डिस्काउंट और बिल सेटलमेंट",
-    videoId: "dQw4w9WgXcQ"
+    videoId: ""
   },
   {
     number: 9,
     titleEn: "How to Split Bill",
     titleHi: "बिल स्प्लिट कैसे करें",
-    videoId: "dQw4w9WgXcQ"
+    videoId: ""
   },
   {
     number: 10,
     titleEn: "Sales Report",
     titleHi: "सेल्स रिपोर्ट कैसे देखें",
-    videoId: "dQw4w9WgXcQ"
+    videoId: ""
   },
   {
     number: 11,
     titleEn: "Analytics Dashboard",
     titleHi: "एनालिटिक्स डैशबोर्ड कैसे देखें",
-    videoId: "dQw4w9WgXcQ"
+    videoId: ""
   }
 ];
 
-let selectedGuideIndex = 0;
+let selectedGuideIndex = -1;
 
 function isMobileGuideViewport() {
   return window.innerWidth <= 960;
@@ -799,11 +827,52 @@ function setMobileGuidePlayerOpen(open) {
   sheet.classList.toggle("is-mobile-player-open", Boolean(open));
 }
 
+function syncGuidePlayerEmptyState() {
+  const iframeEl = document.getElementById("guideYouTubeIframe");
+  const webViewEl = document.getElementById("guideWebViewContainer");
+  const emptyStateEl = document.getElementById("guideEmptyState");
+  const badgeEl = document.getElementById("guideActiveNumber");
+  const titleEnEl = document.getElementById("guideActiveTitleEn");
+  const titleHiEl = document.getElementById("guideActiveTitleHi");
+  const statusEl = document.getElementById("guideLaunchStatus");
+
+  const hasSelectedVideo = selectedGuideIndex >= 0 && selectedGuideIndex < GUIDE_VIDEOS.length;
+  const currentSrc = iframeEl ? String(iframeEl.getAttribute("src") || "").trim() : "";
+  const isEmpty = !hasSelectedVideo || !currentSrc;
+
+  if (emptyStateEl) {
+    emptyStateEl.hidden = !isEmpty;
+  }
+  if (webViewEl) {
+    webViewEl.hidden = isEmpty;
+  }
+
+  if (isEmpty) {
+    if (badgeEl) badgeEl.textContent = "—";
+    if (titleEnEl) titleEnEl.textContent = "No video selected";
+    if (titleHiEl) titleHiEl.textContent = "कोई वीडियो चुना नहीं गया है";
+    if (statusEl) {
+      statusEl.textContent = "No video selected or playing. Choose any topic (1–11) from the list.";
+    }
+  }
+}
+
 function stopGuideIframePlayback() {
   const iframeEl = document.getElementById("guideYouTubeIframe");
   if (iframeEl) {
     iframeEl.src = "";
+    iframeEl.removeAttribute("src");
   }
+  selectedGuideIndex = -1;
+
+  document.querySelectorAll(".guide-topic-item").forEach((btn) => {
+    btn.classList.remove("is-active");
+    btn.setAttribute("aria-pressed", "false");
+    const pill = btn.querySelector(".guide-play-pill");
+    if (pill) pill.textContent = "Watch";
+  });
+
+  syncGuidePlayerEmptyState();
 }
 
 function backToGuideTopicsList(useHistoryBack = false) {
@@ -831,6 +900,7 @@ function isMobileDeviceForYouTubeApp() {
 }
 
 function launchYouTubePlaylistWithFallback(playlistId) {
+  stopGuideIframePlayback();
   const cleanPlaylistId = String(playlistId || "").trim();
   const webUrl = getYouTubePlaylistWebUrl(cleanPlaylistId);
   const statusEl = document.getElementById("guideLaunchStatus");
@@ -841,7 +911,7 @@ function launchYouTubePlaylistWithFallback(playlistId) {
   if (!isMobileDeviceForYouTubeApp()) {
     window.open(webUrl, "_blank", "noopener,noreferrer");
     if (statusEl) {
-      statusEl.textContent = "Opened YouTube playlist in a new tab. WebView player stays ready here.";
+      statusEl.textContent = "Opened YouTube playlist in a new tab.";
     }
     return;
   }
@@ -882,7 +952,7 @@ function selectGuideTopic(index, autoplay = true, options = {}) {
   if (!GUIDE_VIDEOS.length) return;
 
   const { pushMobileState = true } = options;
-  const safeIndex = Math.max(0, Math.min(GUIDE_VIDEOS.length - 1, Number(index) || 0));
+  const safeIndex = Math.max(0, Math.min(GUIDE_VIDEOS.length - 1, Number(index)));
   selectedGuideIndex = safeIndex;
   const item = GUIDE_VIDEOS[safeIndex];
 
@@ -893,7 +963,7 @@ function selectGuideTopic(index, autoplay = true, options = {}) {
     btn.setAttribute("aria-pressed", isActive ? "true" : "false");
     const pill = btn.querySelector(".guide-play-pill");
     if (pill) {
-      pill.textContent = isActive ? "Playing" : "Watch";
+      pill.textContent = isActive ? (autoplay ? "Playing" : "Selected") : "Watch";
     }
   });
 
@@ -908,12 +978,18 @@ function selectGuideTopic(index, autoplay = true, options = {}) {
   if (titleHiEl) titleHiEl.textContent = item.titleHi;
 
   if (iframeEl) {
-    iframeEl.src = getYouTubeEmbedUrl(item.videoId, autoplay);
+    iframeEl.src = "";
+    requestAnimationFrame(() => {
+      iframeEl.src = getYouTubeEmbedUrl(item.videoId, autoplay);
+      syncGuidePlayerEmptyState();
+    });
   }
 
   if (statusEl) {
     statusEl.textContent = `Topic ${item.number}: ${item.titleEn} (${item.titleHi}) — WebView Player`;
   }
+
+  syncGuidePlayerEmptyState();
 
   if (isMobileGuideViewport() && autoplay) {
     setMobileGuidePlayerOpen(true);
@@ -945,11 +1021,12 @@ function renderGuideTopicsList() {
   container.innerHTML = "";
 
   GUIDE_VIDEOS.forEach((item, index) => {
+    const isSelected = index === selectedGuideIndex;
     const btn = document.createElement("button");
     btn.type = "button";
-    btn.className = "guide-topic-item" + (index === selectedGuideIndex ? " is-active" : "");
+    btn.className = "guide-topic-item" + (isSelected ? " is-active" : "");
     btn.setAttribute("role", "listitem");
-    btn.setAttribute("aria-pressed", index === selectedGuideIndex ? "true" : "false");
+    btn.setAttribute("aria-pressed", isSelected ? "true" : "false");
     btn.onclick = () => selectGuideTopic(index, true, { pushMobileState: true });
 
     btn.innerHTML = `
@@ -958,18 +1035,43 @@ function renderGuideTopicsList() {
         <span class="guide-title-en">${item.titleEn}</span>
         <span class="guide-title-hi">${item.titleHi}</span>
       </span>
-      <span class="guide-play-pill">${index === selectedGuideIndex ? "Playing" : "Watch"}</span>
+      <span class="guide-play-pill">${isSelected ? "Playing" : "Watch"}</span>
     `;
 
     container.appendChild(btn);
   });
 
-  selectGuideTopic(selectedGuideIndex, false, { pushMobileState: false });
-  setMobileGuidePlayerOpen(false);
+  syncGuidePlayerEmptyState();
+}
+
+function startCleanGuideScreen(openMobileDrawer = false) {
+  selectedGuideIndex = -1;
+  stopGuideIframePlayback();
+  setMobileGuidePlayerOpen(Boolean(openMobileDrawer && isMobileGuideViewport()));
+
+  const topicsPanel = document.querySelector("#screen-guide .guide-topics-panel");
+  if (topicsPanel) {
+    topicsPanel.scrollTop = 0;
+  }
+
+  renderGuideTopicsList();
+  syncGuidePlayerEmptyState();
 }
 
 if (document.readyState === "loading") {
-  document.addEventListener("DOMContentLoaded", renderGuideTopicsList);
+  document.addEventListener("DOMContentLoaded", () => {
+    renderGuideTopicsList();
+    if (getScreenFromUrl() === "guide") {
+      startCleanGuideScreen(false);
+    } else {
+      syncGuidePlayerEmptyState();
+    }
+  });
 } else {
   renderGuideTopicsList();
+  if (getScreenFromUrl() === "guide") {
+    startCleanGuideScreen(false);
+  } else {
+    syncGuidePlayerEmptyState();
+  }
 }
