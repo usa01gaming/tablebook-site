@@ -320,7 +320,7 @@ if (frames.length > 0) {
 }
 
 // 2. DOWNLOAD DIALOG WITH INSTALL VIDEO + ROUND PROGRESS RING
-const INSTALL_GUIDE_VIDEO_ID = "eoB2Hgn0vTI";
+const INSTALL_GUIDE_VIDEO_ID = "sI72Ye6dfCw";
 const ROUND_RING_CIRCUMFERENCE = 2 * Math.PI * 32; // r = 32 -> ~201.06
 
 const DOWNLOAD_FILES = {
@@ -723,7 +723,7 @@ const GUIDE_VIDEOS = [
     number: 1,
     titleEn: "How to download and install",
     titleHi: "डाउनलोड और इंस्टॉल कैसे करें",
-    videoId: "eoB2Hgn0vTI"
+    videoId: "sI72Ye6dfCw"
   },
   {
     number: 2,
