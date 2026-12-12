@@ -1,0 +1,27 @@
+[33mcommit 925b593959b90c4b9bfea80f51e6975ae5b55acd[m[33m ([m[1;36mHEAD[m[33m -> [m[1;32mmain[m[33m, [m[1;31morigin/main[m[33m)[m
+Author: Rehan Shaikh <rehaniproduction@gmail.com>
+Date:   Sat Dec 12 00:27:17 2026 +0530
+
+    Remove stray empty guide file blocking /guide folder redirect
+
+ guide/index.html | 941 [31m-------------------------------------------------------[m
+ 1 file changed, 941 deletions(-)
+
+[33mcommit 469d2cf66f91cd9f462143770b5709fd991c0f64[m
+Author: Rehan Shaikh <rehaniproduction@gmail.com>
+Date:   Sat Dec 12 00:19:18 2026 +0530
+
+    Fix guide route detection on load and update guide page
+
+ guide/index.html | 1236 [32m++++++++++++++++++++++++++++++++++++++++[m[31m--------------[m
+ js/main.js       |    3 [32m+[m[31m-[m
+ 2 files changed, 921 insertions(+), 318 deletions(-)
+
+[33mcommit 1d12dd81f7e97cbaafd79082c02a755d7b63653e[m
+Author: Rehan Shaikh <rehaniproduction@gmail.com>
+Date:   Sat Dec 12 00:12:00 2026 +0530
+
+    Update guide/index.html with root-relative paths and interactive filter
+
+ guide/index.html | 1241 [32m++++++++++++++[m[31m----------------------------------------[m
+ 1 file changed, 321 insertions(+), 920 deletions(-)
