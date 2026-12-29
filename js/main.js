@@ -744,7 +744,7 @@ function openDemoWhatsAppFallback() {
 }
 
 // 4. USER GUIDE VIDEOS LIST (ENGLISH + HINDI + NUMBERING 1-11 + WEBVIEW / PLAYLIST LAUNCH)
-const GUIDE_PLAYLIST_ID = "YOUR_PLAYLIST_ID";
+const GUIDE_PLAYLIST_ID = "PLZ2mG7tkZ4Ck";
 
 const GUIDE_VIDEOS = [
   {
@@ -757,58 +757,70 @@ const GUIDE_VIDEOS = [
     number: 2,
     titleEn: "Table & section creation",
     titleHi: "टेबल और सेक्शन कैसे बनाएं",
-    videoId: ""
+    videoId: "B-zyJSfPHg4"
   },
   {
     number: 3,
     titleEn: "Products & Groups Creation",
     titleHi: "प्रोडक्ट्स और ग्रुप्स कैसे बनाएं",
-    videoId: ""
+    videoId: "PiFfoVA5prE"
   },
   {
     number: 4,
     titleEn: "Staff and Waiter Creation",
     titleHi: "स्टाफ और वेटर कैसे बनाएं",
-    videoId: ""
+    videoId: "_-grIG3Ep1A"
   },
   {
     number: 5,
     titleEn: "Print Your 1st Bill",
-    titleHi: "पहला बिल प्रिंट कैसे करें",
-    videoId: ""
+    titleHi: "बिल प्रिंट कैसे करें",
+    videoId: "fxlVdmK5Ujw"
   },
   {
     number: 6,
     titleEn: "Printer Settings",
     titleHi: "प्रिंटर सेटिंग्स कैसे करें",
-    videoId: ""
+    videoId: "irCQA16bJug"
   },
   {
     number: 7,
     titleEn: "Print KOT",
     titleHi: "केओटी (KOT) प्रिंट कैसे करें",
-    videoId: ""
+    videoId: "7M20sbPcsM0"
   },
   {
     number: 8,
-    titleEn: "Discount and Settlement",
-    titleHi: "डिस्काउंट और बिल सेटलमेंट",
+    titleEn: "Add Discount",
+    titleHi: "डिस्काउंट कैसे करें",
+    videoId: "-VUJEE55LiI"
+  },
+   {
+    number: 9,
+    titleEn: "Coupon Codes",
+    titleHi: " कूपन कोड्स कैसे बनाएँ",
     videoId: ""
   },
   {
-    number: 9,
+    number: 10,
+    titleEn: "Offers and Promo",
+    titleHi: "ऑफ़र और प्रमोशन",
+    videoId: ""
+  },
+  {
+    number: 11,
     titleEn: "How to Split Bill",
     titleHi: "बिल स्प्लिट कैसे करें",
     videoId: ""
   },
   {
-    number: 10,
+    number: 12,
     titleEn: "Sales Report",
     titleHi: "सेल्स रिपोर्ट कैसे देखें",
     videoId: ""
   },
   {
-    number: 11,
+    number: 13,
     titleEn: "Analytics Dashboard",
     titleHi: "एनालिटिक्स डैशबोर्ड कैसे देखें",
     videoId: ""
