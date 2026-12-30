@@ -352,10 +352,10 @@ const ROUND_RING_CIRCUMFERENCE = 2 * Math.PI * 32; // r = 32 -> ~201.06
 
 const DOWNLOAD_FILES = {
   full: {
-    url: "https://raw.githubusercontent.com/usa01gaming/tablebook/main/TableBook_Setup_v7.0.1.exe",
-    label: "TableBook Pro (.exe)",
+    url: "https://raw.githubusercontent.com/usa01gaming/tablebook/main/TableBook_Setup_v7.0.2.exe",
+    label: "TableBook Pro (7.0.2)",
     badge: "TableBook Pro • Windows Setup",
-    fileName: "TableBook_Setup_v7.0.1.exe"
+    fileName: "TableBook_Setup_v7.0.2.exe"
   },
   demo: {
     url: "https://raw.githubusercontent.com/usa01gaming/tablebook/main/TableBook_Trial.exe",
