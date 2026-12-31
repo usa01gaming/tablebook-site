@@ -794,8 +794,9 @@ const GUIDE_VIDEOS = [
     titleEn: "Add Discount",
     titleHi: "डिस्काउंट कैसे करें",
     videoId: "-VUJEE55LiI"
-  },
-   {
+  }
+  /*
+  ,{
     number: 9,
     titleEn: "Coupon Codes",
     titleHi: " कूपन कोड्स कैसे बनाएँ",
@@ -824,7 +825,8 @@ const GUIDE_VIDEOS = [
     titleEn: "Analytics Dashboard",
     titleHi: "एनालिटिक्स डैशबोर्ड कैसे देखें",
     videoId: ""
-  }
+  }*/
+
 ];
 
 let selectedGuideIndex = -1;
